@@ -24,6 +24,7 @@ COPY --from=assets /app/public/build ./public/build
 
 RUN cp -n .env.example .env || true \
     && composer update --no-dev --optimize-autoloader --no-interaction \
+    && php artisan key:generate --force \
     && chown -R www-data:www-data storage bootstrap/cache
 
 EXPOSE 8088
