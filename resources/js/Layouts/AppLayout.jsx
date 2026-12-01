@@ -119,7 +119,7 @@ export default function AppLayout({ title, children }) {
             </header>
 
             {mobileOpen && (
-                <div className="md:hidden bg-[#0f2b5b] text-white px-4 pb-4 space-y-1 border-t border-white/10">
+                <div className="md:hidden fixed inset-x-0 top-[60px] z-40 bg-[#0f2b5b] text-white px-4 pb-4 space-y-1 border-t border-white/10 shadow-xl">
                     {navItems.map((item) => {
                         const Icon = item.icon;
                         return (
@@ -146,7 +146,7 @@ export default function AppLayout({ title, children }) {
             )}
 
             {/* Main Content */}
-            <main className="flex-1 min-w-0 pb-20 md:pb-8">
+            <main className="flex-1 min-w-0 pb-24 md:pb-8">
                 <div className="hidden md:flex items-center justify-between bg-white border-b border-slate-200 px-6 py-4">
                     <h1 className="text-xl font-bold text-slate-900">{title}</h1>
                     <div className="text-sm text-slate-500">{new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>

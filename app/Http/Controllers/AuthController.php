@@ -53,7 +53,11 @@ class AuthController extends Controller
         Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
 
-        return redirect()->intended(route($user->dashboardRoute()));
+        $target = route($user->dashboardRoute());
+
+        return $request->header('X-Inertia')
+            ? Inertia::location($target)
+            : redirect()->to($target);
     }
 
     public function logout(Request $request)
@@ -62,6 +66,8 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return $request->header('X-Inertia')
+            ? Inertia::location(route('login'))
+            : redirect()->route('login');
     }
 }
