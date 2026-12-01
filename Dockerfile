@@ -8,6 +8,8 @@ COPY vite.config.js ./
 RUN npm run build
 
 FROM php:8.5-cli-bookworm
+ENV COMPOSER_ALLOW_SUPERUSER=1
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git unzip zip libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
     default-mysql-client \
@@ -22,8 +24,9 @@ WORKDIR /var/www/html
 COPY . .
 COPY --from=assets /app/public/build ./public/build
 
-RUN rm -f .env \
-    && composer update --no-dev --optimize-autoloader --no-interaction \
+RUN cp .env.example .env \
+    && composer update --no-dev --no-scripts --optimize-autoloader --no-interaction \
+    && php artisan package:discover --ansi \
     && chown -R www-data:www-data storage bootstrap/cache
 
 EXPOSE 8088
