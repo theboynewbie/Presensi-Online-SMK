@@ -7,7 +7,7 @@ COPY public ./public
 COPY vite.config.js ./
 RUN npm run build
 
-FROM php:8.2-cli-bookworm
+FROM php:8.5-cli-bookworm
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git unzip zip libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
     default-mysql-client \
@@ -23,7 +23,7 @@ COPY . .
 COPY --from=assets /app/public/build ./public/build
 
 RUN cp -n .env.example .env || true \
-    && composer install --no-dev --optimize-autoloader --no-interaction \
+    && composer update --no-dev --optimize-autoloader --no-interaction \
     && chown -R www-data:www-data storage bootstrap/cache
 
 EXPOSE 8088
