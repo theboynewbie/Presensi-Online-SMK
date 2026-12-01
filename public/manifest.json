@@ -1,0 +1,9 @@
+{
+  "name": "Presensi SMKN 1 Jember",
+  "short_name": "Presensi SMKN1",
+  "description": "Aplikasi Presensi Siswa Online Anti Titip Absen SMK Negeri 1 Jember",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f2b5b"
+}
