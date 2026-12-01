@@ -4,7 +4,7 @@ services:
     container_name: smkn1_presensi_app
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "${APP_PORT:-8088}:8000"
     environment:
       APP_NAME: ${APP_NAME:-Presensi SMKN 1 Jember}
       APP_ENV: ${APP_ENV:-production}
