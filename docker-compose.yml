@@ -30,7 +30,7 @@ services:
       - mysql
       - redis
     command: >
-      sh -c "until php -r \"try { new PDO('mysql:host=mysql;port=3306;dbname=' . getenv('DB_DATABASE'), getenv('DB_USERNAME'), getenv('DB_PASSWORD')); exit(0); } catch (Throwable \\$e) { exit(1); }\"; do echo 'Menunggu MySQL siap...'; sleep 3; done &&
+      sh -c "until php -r 'try { new PDO(\"mysql:host=mysql;port=3306;dbname=\" . getenv(\"DB_DATABASE\"), getenv(\"DB_USERNAME\"), getenv(\"DB_PASSWORD\")); exit(0); } catch (Throwable) { exit(1); }'; do echo 'Menunggu MySQL siap...'; sleep 3; done &&
              php artisan storage:link || true &&
              php artisan migrate --force &&
              if [ ! -f /var/www/html/storage/app/.seeded ]; then php artisan db:seed --force && touch /var/www/html/storage/app/.seeded; fi &&
