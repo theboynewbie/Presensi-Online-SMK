@@ -27,12 +27,11 @@ services:
     volumes:
       - app_storage:/var/www/html/storage/app
     depends_on:
-      mysql:
-        condition: service_healthy
-      redis:
-        condition: service_started
+      - mysql
+      - redis
     command: >
-      sh -c "php artisan storage:link || true &&
+      sh -c "until php -r \"try { new PDO('mysql:host=mysql;port=3306;dbname=' . getenv('DB_DATABASE'), getenv('DB_USERNAME'), getenv('DB_PASSWORD')); exit(0); } catch (Throwable \\$e) { exit(1); }\"; do echo 'Menunggu MySQL siap...'; sleep 3; done &&
+             php artisan storage:link || true &&
              php artisan migrate --force &&
              if [ ! -f /var/www/html/storage/app/.seeded ]; then php artisan db:seed --force && touch /var/www/html/storage/app/.seeded; fi &&
              php artisan serve --host=0.0.0.0 --port=8000"
@@ -98,12 +97,6 @@ services:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootsecret123}
     volumes:
       - mysql_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
-      interval: 10s
-      timeout: 5s
-      retries: 15
-      start_period: 60s
 
   redis:
     image: redis:7-alpine
